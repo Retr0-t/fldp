@@ -12,7 +12,7 @@ const JEDA_PENGINGAT_JAM = 3;
 
 const esc = (s: unknown) => String(s ?? "").replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]!));
 const tg = (method: string, body: unknown) =>
-  fetch(`https://api.telegram.org/bot${env("BOT_TOKEN")}/${method}`, {
+  fetch(`https://api.telegram.org/bot${env("9173928529:AAF4sHVThkStk_ASZYGdaRn9qv2CTuJvdmY")}/${method}`, {
     method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body),
   });
 
