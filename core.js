@@ -5,16 +5,14 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const now=()=>new Date().toLocaleString('id-ID');
 const say=(t,c='bad')=>{$('msg').innerHTML=`<p class="${c}">${esc(t)}</p>`};
 const status=r=>r.x?'Ditolak '+r.x:r.out?'Sudah dikeluarkan':r.gm?'Siap dikeluarkan':r.mgr?'Menunggu GM':'Menunggu Manager';
-const nm=c=>c.m||db.items[c.i].n;
-const split=(i,q)=>{const e=Math.min(q,db.items[i].e);return{i,q,e,p:q-e}};
-const restoreStock=r=>r.lines.filter(c=>!c.m).forEach(c=>{db.items[c.i].e+=c.e;db.items[c.i].t+=c.p});
+const aksi=async f=>{try{await f()}catch(e){say(e.message||String(e))}};
 function shrink(file,ok){const img=new Image(),f=new FileReader();
 img.onload=()=>{const c=document.createElement('canvas'),k=Math.min(1,400/img.width,200/img.height);c.width=img.width*k;c.height=img.height*k;
 const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(img,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',0.85))};
 img.onerror=()=>say('File itu tidak bisa dibaca sebagai gambar. Coba JPG atau PNG.');
 f.onload=()=>img.src=f.result;f.readAsDataURL(file)}
 const T=n=>{const s=['','Satu','Dua','Tiga','Empat','Lima','Enam','Tujuh','Delapan','Sembilan','Sepuluh','Sebelas'];return (n<12?s[n]:n<20?T(n-10)+' Belas':n<100?T(n/10|0)+' Puluh '+T(n%10):n<200?'Seratus '+T(n-100):n<1000?T(n/100|0)+' Ratus '+T(n%100):n<2000?'Seribu '+T(n-1000):T(n/1000|0)+' Ribu '+T(n%1000)).trim()};
-function info(c){if(c.m)return[c.kode||c.m,c.m,c.sat||'-'];const n=db.items[c.i].n,m=n.match(/^(.*) \((.*)\)$/);return m?[m[1],m[1],m[2]]:[n,n,'-']}
+const info=c=>[c.kode||c.nama,c.nama,c.sat||'-'];
 function doc(r){const d=new Date(r.ts||Date.now()),f=o=>d.toLocaleDateString('id-ID',o),g=r.asal||'Bandung';
 return{meta:[['Pekerjaan',r.pekerjaan],['Asal Gudang',g],['Alamat Gudang',r.alamat],['Mitra',r.unit],['Lokasi Project',r.perlu]],
 text:`Pada hari ini ${f({weekday:'long'})} tanggal ${T(d.getDate())} bulan ${f({month:'long'})} tahun ${T(d.getFullYear())} telah dilakukan pengeluaran manual di Gudang ${g}. Pengeluaran material dilakukan secara manual karena Material Tidak ada di Sistem yang pekerjaannya harus segera dilaksanakan. Adapun material yang dikeluarkan sebagai berikut :`,

@@ -1,8 +1,6 @@
-// AKSES: login per peran. PENGAMAN RINGAN SAJA: PIN ada di file ini dan bisa dibaca siapa pun
-// yang membuka file. Untuk akses sungguhan, pakai login server (mis. Supabase Auth).
-const AKUN={'Petugas Gudang':{pin:'1111'},Manager:{pin:'2222'},GM:{pin:'3333'}}; // GANTI PIN INI
-const HALAMAN={User:'user.html','Petugas Gudang':'gudang.html',Manager:'approval.html',GM:'approval.html'};
-const sesi=()=>sessionStorage.getItem('gudang-sesi');
-function masuk(role,pin){if(!HALAMAN[role]||(AKUN[role]&&AKUN[role].pin!==pin))return false;sessionStorage.setItem('gudang-sesi',role);return true}
-function jaga(...boleh){if(!boleh.includes(sesi()))location.replace('index.html')}
-document.addEventListener('click',ev=>{if(ev.target.closest('[data-a=keluar]')){sessionStorage.removeItem('gudang-sesi');location.href='index.html'}});
+// AKSES: login lewat Supabase Auth. Peran (petugas / manager / gm) dibaca dari tabel profiles di server.
+const HALAMAN={petugas:'gudang.html',manager:'approval.html',gm:'approval.html'};
+async function profil(){const{data:{session}}=await sb.auth.getSession();if(!session)return null;
+const{data}=await sb.from('profiles').select('role,nama,nik').eq('user_id',session.user.id).single();return data||null}
+async function jaga(...boleh){const p=await profil();if(!p||!boleh.includes(p.role)){location.replace('index.html');return null}return p}
+document.addEventListener('click',async ev=>{if(ev.target.closest('[data-a=keluar]')){await sb.auth.signOut();location.href='index.html'}});

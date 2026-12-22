@@ -4,7 +4,7 @@
 <title>Gudang Material Eksternal</title>
 <link rel="stylesheet" href="style.css">
 </head><body><main>
-<div class="top np"><h1>Permintaan Material</h1><span><span id="who">Waspang</span> <button data-a="keluar">Keluar</button></span></div>
+<div class="top np"><h1>Permintaan Material</h1><button data-a="home">Kembali</button></div>
 <div id="msg" role="status"></div>
 <section><h2>Data permintaan</h2>
 <div class="row"><input class="g" id="pekerjaan" placeholder="Pekerjaan"><input class="g" id="unit" placeholder="Mitra"></div>
@@ -20,4 +20,5 @@
 <div class="row"><input id="manKode" placeholder="ID barang (opsional)"><input id="manSat" placeholder="Satuan"><input class="g" id="manNama" placeholder="Nama barang"><input id="manQty" type="number" min="1" placeholder="Jumlah"><button data-a="manual">Tambah manual</button></div>
 <div id="cart"></div>
 <div class="row"><button class="p" data-a="send">Ajukan permintaan</button></div></section>
-</main><script src="db.js"></script><script src="auth.js"></script><script src="core.js"></script><script src="user.js"></script></body></html>
+</main>
+<script src="config.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="db.js"></script><script src="auth.js"></script><script src="core.js"></script><script src="user.js"></script></body></html>
