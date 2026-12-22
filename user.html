@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gudang Material Eksternal</title>
+<link rel="stylesheet" href="style.css">
+</head><body><main>
+<div class="top np"><h1>Permintaan Material</h1><span><span id="who">Waspang</span> <button data-a="keluar">Keluar</button></span></div>
+<div id="msg" role="status"></div>
+<section><h2>Data permintaan</h2>
+<div class="row"><input class="g" id="pekerjaan" placeholder="Pekerjaan"><input class="g" id="unit" placeholder="Mitra"></div>
+<div class="row"><input class="g" id="asal" placeholder="Asal gudang" value="Bandung"><input class="g" id="alamat" placeholder="Alamat gudang" value="Jl. Radio"></div>
+<div class="row"><input class="g" id="perlu" placeholder="Lokasi project"></div>
+<div class="row"><input class="g" id="nama" placeholder="Nama Waspang"><input class="g" id="nikUser" placeholder="NIK Waspang"></div>
+<div class="row"><input class="g" id="pmNama" placeholder="Nama PM Deployment Area Bandung"><input class="g" id="pmNik" placeholder="NIK PM"></div>
+<div class="row"><label class="g">TTD PM <input id="ttdPm" type="file" accept="image/*"></label><img id="prevPm" alt="Pratinjau tanda tangan PM" style="max-height:60px" hidden></div>
+<div class="row"><label class="g">TTD Waspang <input id="ttd" type="file" accept="image/*"></label><img id="prev" alt="Pratinjau tanda tangan" style="max-height:60px" hidden></div></section>
+<section><h2>Material</h2>
+<div class="row"><select class="g" id="item"></select><input id="qty" type="number" min="1" placeholder="Jumlah"><button data-a="add">Tambah</button></div>
+<p class="mut">Material tidak ada di daftar? Ketik di sini. Otomatis dicatat sebagai pinjaman Telkom Akses.</p>
+<div class="row"><input id="manKode" placeholder="ID barang (opsional)"><input id="manSat" placeholder="Satuan"><input class="g" id="manNama" placeholder="Nama barang"><input id="manQty" type="number" min="1" placeholder="Jumlah"><button data-a="manual">Tambah manual</button></div>
+<div id="cart"></div>
+<div class="row"><button class="p" data-a="send">Ajukan permintaan</button></div></section>
+</main><script src="db.js"></script><script src="auth.js"></script><script src="core.js"></script><script src="user.js"></script></body></html>
