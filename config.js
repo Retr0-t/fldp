@@ -2,8 +2,14 @@
 const SUPABASE_URL='https://fralhxqjajmxkufzhjxw.supabase.co';
 // Tempel PUBLISHABLE key (awalan sb_publishable_) dari Supabase > Project Settings > API Keys.
 // JANGAN pernah mengisi secret key / service_role di sini.
-const SUPABASE_KEY='sb_publishable_jeHNwMFUtX5Ndlprx94Zqw_8w8oaTQj';
+const SUPABASE_KEY='';
 
-// Email akun tiap peran (akun dibuat di Supabase > Authentication > Users).
-// Kata sandi akun = PIN yang diketik saat masuk (minimal 6 karakter). Pakai email kerja masing-masing.
-const AKUN_EMAIL={petugas:'hrandika17@gmail.com',manager:'agungsetyo@gmail.com',gm:'gmta@gmail.com'};
+// AKUN PER PERAN. PIN ditulis di sini (siapa pun yang membuka alamat web ini bisa membacanya).
+// Aturan: email dan PIN di sini harus SAMA dengan akun di Supabase > Authentication > Users
+// (email akun = email di sini, kata sandi akun = PIN di sini). PIN minimal 6 karakter.
+// Mengganti PIN berarti mengganti di dua tempat: file ini dan kata sandi akun di Supabase.
+const AKUN={
+  petugas:{email:'ISI-EMAIL-PETUGAS',pin:'ISI-PIN-PETUGAS'},
+  manager:{email:'ISI-EMAIL-MANAGER',pin:'ISI-PIN-MANAGER'},
+  gm:{email:'ISI-EMAIL-GM',pin:'ISI-PIN-GM'}
+};
