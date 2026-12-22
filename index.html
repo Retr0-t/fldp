@@ -7,7 +7,7 @@
 <h1>Gudang Material Eksternal Jabar</h1>
 <section><h2>Waspang / User</h2><p>Ajukan permintaan material tanpa login.</p><button class="p" data-a="user">Buat permintaan</button></section>
 <section><h2>Petugas Gudang, Manager, GM</h2>
-<div class="row"><input class="g" id="email" type="email" placeholder="Email"><input class="g" id="pass" type="password" placeholder="Kata sandi"><button class="p" data-a="login">Masuk</button></div>
+<div class="row"><select id="role"><option value="petugas">Petugas Gudang</option><option value="manager">Manager</option><option value="gm">GM</option></select><input class="g" id="pin" type="password" inputmode="numeric" placeholder="PIN"><button class="p" data-a="login">Masuk</button></div>
 <div id="msg" role="status"></div></section>
 </main>
 <script src="config.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="db.js"></script><script src="auth.js"></script><script src="core.js"></script><script src="login.js"></script></body></html>
