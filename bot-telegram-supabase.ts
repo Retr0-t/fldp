@@ -7,12 +7,12 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 const env = (k: string) => Deno.env.get(k) ?? "";
-const db = createClient(env("https://fralhxqjajmxkufzhjxw.supabase.co"), env("sb_publishable_jeHNwMFUtX5Ndlprx94Zqw_8w8oaTQj"));
+const db = createClient(env("SUPABASE_URL"), env("SUPABASE_SERVICE_ROLE_KEY"));
 const JEDA_PENGINGAT_JAM = 3;
 
 const esc = (s: unknown) => String(s ?? "").replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]!));
 const tg = (method: string, body: unknown) =>
-  fetch(`https://api.telegram.org/bot${env("9173928529:AAF4sHVThkStk_ASZYGdaRn9qv2CTuJvdmY")}/${method}`, {
+  fetch(`https://api.telegram.org/bot${env("BOT_TOKEN")}/${method}`, {
     method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body),
   });
 
