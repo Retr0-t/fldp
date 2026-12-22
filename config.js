@@ -9,7 +9,7 @@ const SUPABASE_KEY='';
 // (email akun = email di sini, kata sandi akun = PIN di sini). PIN minimal 6 karakter.
 // Mengganti PIN berarti mengganti di dua tempat: file ini dan kata sandi akun di Supabase.
 const AKUN={
-  petugas:{email:'ISI-EMAIL-PETUGAS',pin:'ISI-PIN-PETUGAS'},
-  manager:{email:'ISI-EMAIL-MANAGER',pin:'ISI-PIN-MANAGER'},
-  gm:{email:'ISI-EMAIL-GM',pin:'ISI-PIN-GM'}
+  petugas:{email:'hrandika17@gmail.com',pin:'1111'},
+  manager:{email:'agungsetyo@gmail.com',pin:'2222'},
+  gm:{email:'gmta@gmail.com',pin:'3333'}
 };
