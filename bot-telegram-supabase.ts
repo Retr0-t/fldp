@@ -18,6 +18,10 @@ const tg = (method: string, body: unknown) =>
 
 async function ambil(id: string) {
   const { data } = await db.from("requests").select("*, request_lines(*)").eq("id", id).single();
+  if (data?.owner_id) {
+    const { data: o } = await db.from("owners").select("nama").eq("id", data.owner_id).maybeSingle();
+    data.owner_nama = o?.nama ?? "";
+  }
   return data;
 }
 
@@ -26,6 +30,7 @@ function isi(r: any, judul: string) {
     `• ${esc(l.nama)} ${l.qty} ${esc(l.satuan ?? "")}` +
     (l.pinjam_ta > 0 ? ` (pinjam Telkom Akses ${l.pinjam_ta}, wajib diganti)` : "")).join("\n");
   return `<b>${judul}</b>\nNo. BA: <b>${esc(r.id)}</b>\nWaspang: ${esc(r.waspang_nama)} (${esc(r.mitra)})\n` +
+    `Pemilik material: ${esc(r.owner_nama ?? "-")}\n` +
     `Pekerjaan: ${esc(r.pekerjaan)}\nLokasi: ${esc(r.lokasi)}\n\nMaterial:\n${baris}`;
 }
 

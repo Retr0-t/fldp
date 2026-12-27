@@ -14,7 +14,7 @@ f.onload=()=>img.src=f.result;f.readAsDataURL(file)}
 const T=n=>{const s=['','Satu','Dua','Tiga','Empat','Lima','Enam','Tujuh','Delapan','Sembilan','Sepuluh','Sebelas'];return (n<12?s[n]:n<20?T(n-10)+' Belas':n<100?T(n/10|0)+' Puluh '+T(n%10):n<200?'Seratus '+T(n-100):n<1000?T(n/100|0)+' Ratus '+T(n%100):n<2000?'Seribu '+T(n-1000):T(n/1000|0)+' Ribu '+T(n%1000)).trim()};
 const info=c=>[c.kode||c.nama,c.nama,c.sat||'-'];
 function doc(r){const d=new Date(r.ts||Date.now()),f=o=>d.toLocaleDateString('id-ID',o),g=r.asal||'Bandung';
-return{meta:[['Pekerjaan',r.pekerjaan],['Asal Gudang',g],['Alamat Gudang',r.alamat],['Mitra',r.unit],['Lokasi Project',r.perlu]],
+return{meta:[['Pekerjaan',r.pekerjaan],['Asal Gudang',g],['Alamat Gudang',r.alamat],['Mitra',r.unit],['Pemilik Material',r.pemilik],['Lokasi Project',r.perlu]],
 text:`Pada hari ini ${f({weekday:'long'})} tanggal ${T(d.getDate())} bulan ${f({month:'long'})} tahun ${T(d.getFullYear())} telah dilakukan pengeluaran manual di Gudang ${g}. Pengeluaran material dilakukan secara manual karena Material Tidak ada di Sistem yang pekerjaannya harus segera dilaksanakan. Adapun material yang dikeluarkan sebagai berikut :`,
 rows:[['No','ID Barang','Nama Barang','Satuan','Keterangan'],...r.lines.map((c,i)=>[i+1,...info(c),c.q].map(String))],
 note:r.lines.filter(c=>c.p).map(c=>info(c)[1]+' '+c.p+' '+info(c)[2]).join(', '),
